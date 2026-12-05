@@ -1,7 +1,24 @@
+
+:root {
+  color-scheme: light;
+  --background: #E2DAC2;
+  --text: #201D1C;
+  --orange: #EC4624;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #201D1C;
+  --text: #E2DAC2;
+  --orange: #EC4624;
+}
+
 body {
   margin: 0;
   padding: 0;
-  background-color: #E2DAC2;
+  background-color: var(--background);
+  color: var(--text);
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .ColorPalette {
@@ -35,7 +52,19 @@ body {
   border-radius: 3px;
 }
 
-
+#ThemeToggle {
+  background-color: var(--orange);
+  color: var(--background);
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 
 @media (max-width: 1440px) {
   body {
@@ -54,7 +83,7 @@ body {
   }
 
   .Header {
-    display: flex;  
+    display: flex;
     flex-direction: row;
     justify-content: space-between;
 
@@ -64,13 +93,13 @@ body {
     top: 0;
     left: 0;
     right: 0;
-    
+
     margin: 2%;
 
-    border: 0.5vw solid #EC4624;
+    border: 0.5vw solid var(--orange);
     border-radius: 5vw;
-  
-    background-color: #E2DAC2;
+
+    background-color: var(--background);
 
     backdrop-filter: blur(5px);
 
@@ -90,42 +119,43 @@ body {
     display: flex;
     margin-right: 2vw;
     justify-content: space-between;
+    align-items: center;
     gap: 2vw;
   }
 
   .Header .HeaderLinks a {
-    background-color: #EC4624;
+    background-color: var(--orange);
     padding: 0.5vw 1vw;
     border-radius: 3vw;
 
     font-weight: bold;
 
-    color: #E2DAC2;
+    color: var(--background);
 
     text-decoration: none;
   }
 
   .Header .HeaderLinks a:hover {
-    background-color: #E2DAC2;
-    color: #EC4624;
+    background-color: var(--background);
+    color: var(--orange);
   }
 
   .Header h1 {
     margin-left: 2vw;
-    color: #EC4624;
+    color: var(--orange);
     font-weight: bold;
   }
 
-/* Welcome */
+  /* Welcome */
 
   .Welcome {
     margin-top: 0;
-    background-color: #E2DAC2;
-  } 
+    background-color: var(--background);
+    color: var(--text);
+  }
 
   .Welcome h1 {
     font-family: 'Chakra Petch', monospace;
     margin: 0;
   }
 }
-
