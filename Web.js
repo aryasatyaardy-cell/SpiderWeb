@@ -1,8 +1,14 @@
-    const themeToggle = document.getElementById("ThemeToggle");
-
-    themeToggle.addEventListener("click", () => {
-      const isDark = document.documentElement.dataset.theme === "dark";
-
-      document.documentElement.dataset.theme = isDark ? "light" : "dark";
-      themeToggle.textContent = isDark ? "☾" : "☀";
+const WelcomeObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('WelcomeShown');
+            entry.target.classList.remove('HiddenWelcome');
+        } else {
+            entry.target.classList.add('HiddenWelcome');
+            entry.target.classList.remove('WelcomeShown');
+        }
     });
+});
+
+const WelcomeElements = document.querySelectorAll('.HiddenWelcome');
+WelcomeElements.forEach((el) => WelcomeObserver.observe(el));
