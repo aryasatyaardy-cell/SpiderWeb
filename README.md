@@ -44,6 +44,15 @@ I design the `Laptop.css` first, then copy and paste it to other css, then confi
 
 I use vw and vh mainly because... idk, it just looks consistent all over, probobaly not the best as you can't zoom in and out, but it look pretty!
 
+## To open the adaptive design in dekstop
+1. Go to my site [here](https://astanerdy.netlify.app/)... obivously
+2. Right clcik anywhere on my website
+3. Press `inspect` at the most bottom line on the grey pop out
+4. Now you can just drag the right divider between the site and the console
+5. Or on the top bar, you can just set the pixel width
+
+Note: idk if this work on other browser cus I'm using chrome on linux (i don't think ur operating system does affect this feature tho...)
+
 ## Colours
 Light mode:
 - <img valign='middle' alt='blue' src='https://readme-swatches.vercel.app/292321?style=round'/> Black
