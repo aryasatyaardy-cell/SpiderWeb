@@ -1,545 +1,1005 @@
-body {
-  margin: 0;
-  padding: 0;
-  background-color: #E2DAC2;
-  color: #201D1C;
-  transition: background-color 0.2s ease, color 0.2s ease;
+:root {
+  --Black: #292321;
+  --White: #FFF8EF;
+  --BaseNude: #E8D9BE;
+
+  --PrimaryOrange: #E85D35;
+  --SecondaryOrange: #F18A5B;
+  --PrimaryYellow: #E9B83F;
+  --SecondaryYellow: #F5D477;
+  --PrimaryPink: #E66F91;
+  --SecondaryPink: #F19BB0;
+  --PrimaryGreen: #55A879;
+  --SecondaryGreen: #91C69B;
+  --PrimaryBlue: #4C9FC1;
+  --SecondaryBlue: #83C2D8;
 }
 
-.ColorPalette {
+.DarkMode {
+  --Black: #c5b79b;
+  --White: #c5b79b;
+  --BaseNude: #292321;
+
+  --PrimaryOrange: #A94832;
+  --SecondaryOrange: #C95B3D;
+  --PrimaryYellow: #AA8438;
+  --SecondaryYellow: #D0A442;
+  --PrimaryPink: #A94F6B;
+  --SecondaryPink: #C96882;
+  --PrimaryGreen: #3F7155;
+  --SecondaryGreen: #548E69;
+  --PrimaryBlue: #3B7089;
+  --SecondaryBlue: #4D8EAA;
+}
+
+/* Base */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 2vw;
+  overflow-x: hidden;
+
+  background-color: var(--BaseNude);
+  color: var(--Black);
+
+  font-family: 'Chakra Petch', monospace;
+  font-size: 16px;
+}
+
+img,
+iframe {
+  max-width: 100%;
+}
+
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  background-color: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--PrimaryOrange);
+  border-radius: 20px;
+}
+
+/* Header */
+
+.FakeHeader {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+}
+
+.Header {
+  position: fixed;
+  top: 10px;
+  z-index: 100;
+
+  width: 90%;
+  min-height: 55px;
+
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 5px 20px;
+
+  background-color: var(--BaseNude);
+  border: 3px solid var(--PrimaryOrange);
+  border-radius: 30px;
+
+  transition: .2s ease-in-out;
+}
+
+.Header h1 {
+  margin: 0;
+  padding: 8px 12px;
+
+  font-size: 22px;
+  color: var(--PrimaryOrange);
+}
+
+.Header .HeaderLinks {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.Header .HeaderLinks a,
+.Header .HeaderLinks button {
+  padding: 8px 13px;
+
+  border: none;
+  border-radius: 20px;
+
+  background-color: var(--PrimaryOrange);
+  color: var(--BaseNude);
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: bold;
+  text-decoration: none;
+
+  cursor: pointer;
+  transition: .2s;
+}
+
+.Header .HeaderLinks button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.Header .HeaderLinks svg {
+  width: 20px;
+  height: 20px;
+  fill: var(--BaseNude);
+}
+
+.Header .HeaderLinks svg:last-child {
+  display: none;
+}
+
+.DarkMode .Header .HeaderLinks svg:first-child {
+  display: none;
+}
+
+.DarkMode .Header .HeaderLinks svg:last-child {
+  display: block;
+}
+
+.Header .HeaderLinks a:hover {
+  background-color: var(--BaseNude);
+  color: var(--PrimaryOrange);
+}
+
+/* Welcome */
+
+.FakeWelcome {
+  min-height: 85vh;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 100px 20px 40px;
+}
+
+.Welcome {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  align-items: center;
+  justify-content: center;
+
+  gap: 15px;
   padding: 20px;
 }
 
-.Swatch {
-  width: 120px;
-  height: 120px;
-  border-radius: 8px;
+.Welcome h1,
+.Welcome h2,
+.Welcome h3 {
+  width: fit-content;
+  height: fit-content;
+
+  margin: 0;
+  padding: 10px 16px;
+
+  background-color: var(--PrimaryYellow);
+  color: var(--Black);
+
+  border: 3px solid var(--Black);
+  border-radius: 15px;
+  box-shadow: 6px 6px 0 var(--Black);
+
+  font-size: clamp(30px, 6vw, 55px);
+
+  transition: .3s;
+}
+
+.Welcome h1 {
+  transform: rotate(-1.5deg);
+}
+
+.Welcome h2 {
+  transform: rotate(-.5deg);
+}
+
+.Welcome h3 {
+  transform: rotate(1deg);
+}
+
+.Welcome h1:hover,
+.Welcome h2:hover,
+.Welcome h3:hover {
+  background-color: var(--Black);
+  color: var(--PrimaryYellow);
+  transform: scale(1.05);
+}
+
+.HiddenWelcome {
+  opacity: 0;
+}
+
+.WelcomeShown {
+  opacity: 1;
+}
+
+.SubWelcome {
+  width: 90%;
+  margin-top: 30px;
+  padding: 20px;
+
+  text-align: center;
+
+  border-top: 2px solid var(--Black);
+  border-bottom: 2px solid var(--Black);
+}
+
+.SubWelcome h1 {
+  margin: 8px 0;
+  font-size: clamp(16px, 2.2vw, 22px);
+  font-weight: 400;
+}
+
+/* Intro */
+
+.FakeIntro {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  margin: 30px 0 100px;
+}
+
+.Intro {
+  width: 100%;
 
   display: flex;
-  align-items: end;
+  flex-direction: column;
+  align-items: center;
+
+  text-align: center;
+}
+
+.Intro h1,
+.Intro h2 {
+  width: fit-content;
+  max-width: 95%;
+
+  margin: 10px;
+  padding: 10px 18px;
+
+  background-color: var(--PrimaryPink);
+  border: 3px solid var(--Black);
+  border-radius: 20px;
+  box-shadow: 7px 7px 0 var(--Black);
+
+  transition: .2s;
+}
+
+.Intro h1 {
+  font-size: clamp(30px, 6vw, 55px);
+  transform: rotate(-2deg);
+}
+
+.Intro h2 {
+  font-size: clamp(25px, 5vw, 45px);
+  transform: rotate(1deg);
+}
+
+.Intro h1:hover,
+.Intro h2:hover {
+  background-color: var(--Black);
+  color: var(--PrimaryPink);
+  transform: scale(1.05);
+}
+
+.IntroImage {
+  width: fit-content;
+  max-width: 85%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  margin: 40px auto;
+  padding: 15px;
+
+  background-color: var(--White);
+  border: 3px solid var(--Black);
+  border-radius: 12px;
+
+  transform: rotate(-2deg);
+  transition: .2s;
+}
+
+.IntroImage:hover {
+  transform: rotate(2deg);
+}
+
+.IntroImage img {
+  width: min(45vw, 350px);
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.IntroImage h1 {
+  margin: 10px 0 0;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+/* This Is - Model */
+
+.ThisIs {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
 
-  padding-bottom: 10px;
-  box-sizing: border-box;
+  width: 100%;
 
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  margin: 100px 0;
+  padding: 20px;
 }
 
-.Swatch span {
-  font-family: 'Space Mono', monospace;
-  font-size: 12px;
-  color: white;
-  background: rgba(0, 0, 0, 0.5);
-  padding: 4px;
-  border-radius: 3px;
+.ThisIs .ThisIsHeading1,
+.ThisIs .ThisIsHeading2 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+
+  gap: 10px;
+  margin: 10px 0;
 }
 
-
-@media (min-width: 601px) {
-
-  /* Body */
-
-  body {
-    font-size: 7vw;
-    padding: 2%;
-
-    font-family: 'Chakra Petch', monospace;
-  }
-
-  /* Header */
-
-  .FakeHeader {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 100;
-
-    padding-top: .5vw;
-    padding-bottom: .5vw;
-
-    height: fit-content;
-
-    padding-left: 5vw;
-    padding-right: 5vw;
-
-    /* background-color: red; */
-  }
-
-  .Header {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-
-    align-items: center;
-
-    margin-left: 10vw;
-    margin-right: 10vw;
-
-    height: fit-content;
-    width: 95%;
-
-    position: fixed;
-
-    z-index: 100;
-
-    border: 0.3vw solid #EC4624;
-    border-radius: 3vw;
-
-    background-color: #E2DAC2;
-
-    backdrop-filter: blur(5px);
-
-    transition: 0.1s ease-in-out;
-
-  }
-
-  .Header:hover {
-    scale: 1.05;
-  }
-
-  .Header h1,
-  .Header .HeaderLinks {
-    font-family: 'Chakra Petch', monospace;
-    font-size: .2em;
-
-    margin-top: .5vw;
-    margin-bottom: .5vw;
-
-  }
-
-  .Header .HeaderLinks {
-    display: flex;
-
-    margin-right: 2vw;
-
-    justify-content: space-between;
-    align-items: center;
-
-    gap: 1vw;
-  }
-
-  .Header .HeaderLinks a {
-    background-color: #EC4624;
-    padding: 0.5vw .8vw;
-    border-radius: 3vw;
-
-    font-weight: bold;
-
-    color: #E2DAC2;
-
-    text-decoration: none;
-  }
-
-  .Header .HeaderLinks button {
-    background-color: #EC4624;
-    padding: 0.5vw 1vw;
-    border-radius: 3vw;
-
-    color: #E2DAC2;
-
-    border: none;
-    cursor: pointer;
-  }
-
-  .Header .HeaderLinks a:hover {
-    background-color: #E2DAC2;
-    color: #EC4624;
-  }
-
-  .Header h1 {
-    margin-left: 2vw;
-    background-color: #E2DAC2;
-    padding: 0.5vw 1vw;
-    border-radius: 3vw;
-
-    color: #EC4624;
-    font-weight: bold;
-  }
-
-  .Header h1:hover {
-    background-color: #EC4624;
-    color: #E2DAC2;
-  }
-
-  /* Welcome */
-
-  .FakeWelcome {
-    display: flex;
-    flex-direction: column;
-
-    align-items: center;
-    justify-content: center;
-
-    height: 40vw;
-
-    padding-top: 3vw;
-    padding-bottom: 3vw;
-  }
-
-  .Welcome {
-    display: flex;
-    flex-wrap: wrap;
-
-    align-items: center;
-    justify-content: center;
-
-    padding-top: 5vw;
-    padding-bottom: 5vw;
-
-    gap: 1vw;
-
-    margin: 0;
-
-    z-index: 0;
-  }
-
-  .Welcome h1,
-  .Welcome h2,
-  .Welcome h3 {
-    height: max-content;
-    width: max-content;
-
-    margin: 0;
-    padding: 0.5vw 1vw;
-    border-radius: 2vw;
-
-    color: #201D1C;
-    background-color: #ffc567;
-    border: 0.4vw #201D1C solid;
-
-    font-size: 1em;
-
-    transition: 0.1s ease-in-out;
-
-    z-index: 0;
-  }
-
-
-  .Welcome h1 {
-    transform: rotate(-1.5deg);
-  }
-
-  .Welcome h2 {
-    transform: rotate(-.5deg);
-  }
-
-  .Welcome h3 {
-    transform: rotate(1deg);
-  }
-
-  .Welcome h1:hover,
-  .Welcome h2:hover,
-  .Welcome h3:hover {
-    background-color: #201D1C;
-    color: #ffc567;
-    transform: rotate(0deg) scale(1.05);
-  }
-
-  /* SubWelcome */
-
-  .SubWelcome {
-    margin: 0;
-
-    border-top: 0.1vw solid #201D1C;
-    border-bottom: 0.1vw solid #201D1C;
-
-    text-align: center;
-
-    --Padding: 5vw;
-    padding-left: var(--Padding);
-    padding-right: var(--Padding);
-    padding-top: 2vw;
-    padding-bottom: 2vw;
-
-    margin-left: var(--Padding);
-    margin-right: var(--Padding);
-    margin-top: 3vw;
-  }
-
-  .SubWelcome h1 {
-    margin: 0;
-    font-size: .3em;
-    font-weight: 400;
-  }
-
-  /* Intro */
-
-  .FakeIntro {
-    display: flex;
-    flex-direction: column;
-
-    width: 100%;
-  }
-
-  .Intro {
-    display: flex;
-    flex-direction: column;
-
-    margin-top: 10vw;
-    margin-bottom: 3vw;
-
-    text-align: center;
-  }
-
-  .Intro h1,
-  .Intro h2 {
-    background-color: #fc7da8;
-    border: 0.4vw solid #201D1C;
-    border-radius: 3vw;
-
-    padding-left: 1.5vw;
-    padding-right: 1.5vw;
-
-    margin-top: 1vw;
-    margin-bottom: 1vw;
-
-    width: max-content;
-  }
-
-  .Intro h1 {
-    font-size: 5vw;
-    transform: rotate(-3deg);
-    z-index: 1;
-    box-shadow: 1vw 1vw 0vw #201D1C;
-
-    margin-left: 5vw;
-
-    align-self: flex-start;
-  }
-
-  .Intro h2 {
-    font-size: 6vw;
-    margin-top: -2vw;
-
-    margin-right: 5vw;
-
-    transform: rotate(.3deg);
-    z-index: 2;
-
-    box-shadow: 1vw 1vw 0vw #201D1C;
-
-    align-self: flex-end;
-  }
-
-  .IntroImage {
-    display: flex;
-    flex-direction: column;
-    align-items: start;
-    justify-content: center;
-
-    background-color: #f1e5e9;
-    border: 0.4vw solid #201D1C;
-
-    border-radius: 1vw;
-
-    margin-top: 3vw;
-    margin-left: 20vw;
-    margin-right: 20vw;
-
-    width: fit-content;
-
-    padding: 2vw;
-
-    transform: rotate(-2deg) translateX(5vw);
-    transition: 0.2s ease-in-out;
-
-    margin-bottom: 10vw;
-  }
-
-  .IntroImage:hover {
-    transform: rotate(4deg) translateX(-10vw);
-  }
-
-  .IntroImage img {
-    width: 40vw;
-    height: 50%;
-
-    align-self: center;
-
-    object-fit: cover;
-    aspect-ratio: 1/1;
-    overflow: hidden;
-    border-radius: 1vw;
-  }
-
-  .IntroImage h1 {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    font-size: 1vw;
-    font-weight: 200;
-
-    margin-left: 1vw;
-
-    height: 3vw;
-  }
-
-  .IntroImage img:hover+.IntroImage {
-    scale: 2vw;
-  }
-
-  /* What is It */
-
-  .FakeSensors {
-    display: flex;
-    align-items: center;
-    flex-direction: column;
-
-    width: fit-content;
-
-    padding-left: 1.5vw;
-    padding-right: 1.5vw;
-  }
-
-  .WhatIsIt {
-    margin: 0;
-  }
-
-  .WhatIsIt h1 {
-    background-color: #02bbff;
-    border: 0.3vw solid #201D1C;
-    border-radius: 2vw;
-    box-shadow: 1vw 1vw 0vw #201D1C;
-
-    width: max-content;
-
-    margin-bottom: 2vw;
-
-    padding-left: 1.5vw;
-    padding-right: 1.5vw;
-
-    font-size: .7em;
-  }
-
-  .Sensors {
-    display: flex;
-    flex-direction: row;
-
-    flex-wrap: wrap;
-
-    align-items: center;
-    justify-content: center;
-
-    width: fit-content;
-  }
-
-  .SensorTemp,
-  .SensorVib,
-  .SensorAir,
-  .SensorSound {
-    background-color: #6fd4ff;
-    border: 0.4vw solid #201D1C;
-    border-radius: 3vw;
-    box-shadow: 1vw 1vw 0vw #201D1C;
-
-    display: flex;
-
-    flex-direction: column;
-
-    height: 50vw;
-    width: fit-content;
-
-    align-items: center;
-    justify-content: center;
-
-    margin-left: 1.5vw;
-    margin-right: 1.5vw;
-
-    margin-top: 1vw;
-    margin-bottom: 1vw;
-
-    padding: 2vw;
-
-    z-index: 10;
-  }
-
-  .SensorTemp h1,
-  .SensorVib h1,
-  .SensorAir h1,
-  .SensorSound h1 {
-    background-color: #E2DAC2;
-    border: .3vw solid #201D1C;
-    border-radius: 1vw;
-
-    padding-left: 1.5vw;
-    padding-right: 1.5vw;
-
-    width: max-content;
-
-    font-weight: 500;
-    font-size: 10vw;
-
-    font-size: .3em;
-  }
-
-  .SensorTemp img,
-  .SensorVib img,
-  .SensorAir img,
-  .SensorSound img {
-    object-fit: cover;
-    aspect-ratio: 1/1;
-    overflow-y: visible;
-    border-radius: 1vw;
-
-    filter: drop-shadow(2vw 2vw #201D1C);
-
-    z-index: 0;
-
-    transition: 0.2s ease-in-out;
-  }
-
-  .SensorTemp img {
-    width: 30vw;
-    height: 32vw;
-  }
-
-  .SensorVib img {
-    height: 32vw;
-    transform: rotate(90deg);
-  }
-
-  .SensorAir img {
-    height: 32vw;
-  }
-
-  .SensorSound img {
-    height: 32vw;
-    
-  }
-
-  .SensorTemp img:hover,
-  .SensorVib img:hover,
-  .SensorAir img:hover,
-  .SensorSound img:hover {
-    scale: 1.1;
-    filter: drop-shadow(0.3vw 0.3vw #EC4624) drop-shadow(0.3vw -0.3vw #EC4624) drop-shadow(-0.3vw -0.3vw #ffc567) drop-shadow(-0.3vw 0.3vw #ffc567);
-  }
-
-  .SensorTemp h2,
-  .SensorVib h2,
-  .SensorAir h2,
-  .SensorSound h2 {
-    background-color: #E2DAC2;
-    border: 0.3vw solid #201D1C;
-    border-radius: 2vw;
-
-    margin: 1vw;
-
-    text-align: left;
-
-    width: 30vw;
-
-    padding: 2vw;
-
-    font-weight: 500;
-    font-size: 5vw;
-
-    font-size: .2em;
-
-    z-index: 2vw;
-  }
+.ThisIs .ThisIsHeading1 {
+  align-self: flex-start;
+  margin-left: 5%;
+}
+
+.ThisIs .ThisIsHeading2 {
+  align-self: flex-end;
+  margin-right: 5%;
+}
+
+.ThisIs .ThisIsHeading1 h1,
+.ThisIs .ThisIsHeading1 h2,
+.ThisIs .ThisIsHeading1 h3,
+.ThisIs .ThisIsHeading1 h4,
+.ThisIs .ThisIsHeading1 h5,
+.ThisIs .ThisIsHeading1 h6,
+.ThisIs .ThisIsHeading2 h1,
+.ThisIs .ThisIsHeading2 h2,
+.ThisIs .ThisIsHeading2 h3,
+.ThisIs .ThisIsHeading2 h4,
+.ThisIs .ThisIsHeading2 h5,
+.ThisIs .ThisIsHeading2 h6 {
+  margin: 0;
+  padding: 8px 14px;
+
+  width: fit-content;
+
+  background-color: var(--PrimaryYellow);
+  color: var(--Black);
+
+  border: 3px solid var(--Black);
+  border-radius: 10px;
+  box-shadow: 5px 5px 0 var(--Black);
+
+  font-size: clamp(25px, 4vw, 38px);
+  font-weight: bold;
+
+  transition: .2s;
+}
+
+.ThisIs .ThisIsHeading1 h1 { transform: rotate(-1deg); }
+.ThisIs .ThisIsHeading1 h2 { transform: rotate(2deg); }
+.ThisIs .ThisIsHeading1 h3 { transform: rotate(1deg); }
+.ThisIs .ThisIsHeading2 h1 { transform: rotate(2deg); }
+.ThisIs .ThisIsHeading2 h2 { transform: rotate(-1deg); }
+.ThisIs .ThisIsHeading2 h3 { transform: rotate(3deg); }
+
+.ThisIs .ThisIsHeading1 h1:hover,
+.ThisIs .ThisIsHeading1 h2:hover,
+.ThisIs .ThisIsHeading1 h3:hover,
+.ThisIs .ThisIsHeading2 h1:hover,
+.ThisIs .ThisIsHeading2 h2:hover,
+.ThisIs .ThisIsHeading2 h3:hover {
+  background-color: var(--SecondaryYellow);
+  transform: rotate(0deg) scale(1.08);
+}
+
+.ThisIs .ThisIsModel {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.ThisIs .ThisIsModel iframe {
+  width: min(65vw, 550px);
+  aspect-ratio: 1 / 1;
+
+  margin: 30px 0;
+  padding: 8px;
+
+  border: 3px solid var(--Black);
+  border-radius: 12px;
+  box-shadow: 7px 7px 0 var(--Black);
+
+  background-color: var(--PrimaryYellow);
+}
+
+.ThisIs .ThisIsLink {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.ThisIs .ThisIsLink a {
+  display: inline-block;
+
+  margin: 0;
+  padding: 10px 18px;
+
+  background-color: var(--PrimaryYellow);
+  color: var(--Black);
+
+  border: 3px solid var(--Black);
+  border-radius: 10px;
+  box-shadow: 5px 5px 0 var(--Black);
+
+  font-size: 18px;
+  font-weight: bold;
+  text-decoration: none;
+
+  transition: .2s;
+}
+
+.ThisIs .ThisIsLink a:hover {
+  background-color: var(--PrimaryOrange);
+  color: var(--BaseNude);
+  transform: scale(1.08);
+}
+
+/* Why Build This */
+
+.WhyBuildThis {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+
+  margin: 100px 0;
+}
+
+.WhyBuildThis .Question h1 {
+  width: fit-content;
+  max-width: 90%;
+  padding: 12px;
+
+  background-color: var(--PrimaryGreen);
+  border: 3px solid var(--Black);
+  border-radius: 12px;
+  box-shadow: 5px 5px 0 var(--Black);
+
+  font-size: clamp(22px, 3.5vw, 32px);
+  text-align: center;
+}
+
+.WhyBuildThis .First,
+.WhyBuildThis .Second,
+.WhyBuildThis .Third {
+  width: 90%;
+
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 20px;
+}
+
+.WhyBuildThis .First img,
+.WhyBuildThis .Second img,
+.WhyBuildThis .Third img {
+  width: 22vw;
+  max-width: 190px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+
+  border: 3px solid var(--Black);
+  border-radius: 12px;
+  box-shadow: 5px 5px 0 var(--Black);
+}
+
+.WhyBuildThis .First .Answer,
+.WhyBuildThis .Second .Answer,
+.WhyBuildThis .Third .Answer {
+  flex: 1;
+}
+
+.WhyBuildThis .First .Answer h1,
+.WhyBuildThis .Second .Answer h1,
+.WhyBuildThis .Third .Answer h1 {
+  margin: 0;
+  padding: 15px;
+
+  background-color: var(--PrimaryGreen);
+  border: 3px solid var(--Black);
+  border-radius: 12px;
+  box-shadow: 5px 5px 0 var(--Black);
+
+  font-size: clamp(15px, 2vw, 20px);
+  font-weight: 400;
+  line-height: 1.5;
+
+  transition: .2s;
+}
+
+.WhyBuildThis .First .Answer h1:hover,
+.WhyBuildThis .Second .Answer h1:hover,
+.WhyBuildThis .Third .Answer h1:hover {
+  background-color: var(--SecondaryGreen);
+  transform: scale(1.02);
+}
+
+.Conclusion {
+  margin: 80px auto;
+  padding: 20px;
+
+  font-size: clamp(20px, 3vw, 30px);
+  font-weight: 400;
+  text-align: center;
+}
+
+/* Sensors */
+
+.FakeSensors {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  margin: 60px 0;
+  padding: 10px;
+}
+
+.WhatIsIt h1 {
+  width: fit-content;
+  max-width: 95%;
+  padding: 12px 18px;
+
+  background-color: var(--PrimaryBlue);
+  border: 3px solid var(--Black);
+  border-radius: 12px;
+  box-shadow: 6px 6px 0 var(--Black);
+
+  font-size: clamp(22px, 4vw, 35px);
+  text-align: center;
+}
+
+.Sensors {
+  width: 100%;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+
+  justify-items: center;
+}
+
+.SensorTemp,
+.SensorVib,
+.SensorAir,
+.SensorSound {
+  width: 100%;
+  height: auto;
+  min-height: 500px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 15px;
+  margin: 0;
+
+  background-color: var(--PrimaryBlue);
+  border: 3px solid var(--Black);
+  border-radius: 18px;
+  box-shadow: 6px 6px 0 var(--Black);
+}
+
+.SensorComponents {
+  width: 100%;
+
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-around;
+  gap: 8px;
+}
+
+.SensorComponents h1 {
+  margin: 5px 0;
+  padding: 8px;
+
+  background-color: var(--BaseNude);
+  border: 2px solid var(--Black);
+  border-radius: 10px;
+
+  font-size: clamp(14px, 2vw, 19px);
+  text-align: center;
+}
+
+.SensorTemp img,
+.SensorVib img,
+.SensorAir img,
+.SensorSound img {
+  width: 55%;
+  max-width: 180px;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+
+  margin: 20px auto;
+
+  filter: drop-shadow(5px 5px var(--Black));
+}
+
+.SensorVib img {
+  transform: rotate(90deg);
+}
+
+.SensorComponentsDesc {
+  display: flex;
+  justify-content: center;
+}
+
+.SensorComponentsDesc h2 {
+  margin: 10px 0;
+  padding: 12px;
+
+  background-color: var(--BaseNude);
+  border: 2px solid var(--Black);
+  border-radius: 12px;
+
+  font-size: clamp(14px, 1.8vw, 17px);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.SensorComponentsHyperLink {
+  display: flex;
+  justify-content: center;
+  margin: 10px 0;
+}
+
+.SensorComponentsHyperLink a {
+  padding: 9px 15px;
+
+  background-color: var(--BaseNude);
+  color: var(--Black);
+
+  border: 2px solid var(--Black);
+  border-radius: 12px;
+
+  font-size: 15px;
+  text-decoration: none;
+
+  transition: .2s;
+}
+
+.SensorComponentsHyperLink a:hover {
+  background-color: var(--PrimaryOrange);
+  color: var(--BaseNude);
+  transform: scale(1.05);
+}
+
+/* Can / Can't */
+
+.FakeAbility {
+  margin: 100px 0;
+  padding: 10px;
+}
+
+.CanCant,
+.DescCanCant {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.Can h1,
+.Cant h1 {
+  padding: 12px;
+
+  background-color: var(--PrimaryPink);
+  border: 3px solid var(--Black);
+  border-radius: 12px;
+  box-shadow: 5px 5px 0 var(--Black);
+
+  font-size: clamp(18px, 2.5vw, 25px);
+  text-align: center;
+}
+
+.List {
+  width: 48%;
+  height: fit-content;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  padding: 15px;
+
+  background-color: var(--SecondaryPink);
+  border: 3px solid var(--Black);
+  border-radius: 12px;
+  box-shadow: 5px 5px 0 var(--Black);
+}
+
+.DescCanCant .List h1 {
+  margin: 0;
+  font-size: clamp(14px, 1.8vw, 18px);
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+/* Electronics and 3D Design */
+
+.FakeElectronics,
+.FakeDesign {
+  width: 100%;
+  margin: 100px 0;
+  padding: 10px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ElectronicTitle h1,
+.Design h1 {
+  width: 90%;
+  margin: 20px auto;
+  padding: 15px;
+
+  background-color: var(--PrimaryGreen);
+  border: 3px solid var(--Black);
+  border-radius: 12px;
+  box-shadow: 5px 5px 0 var(--Black);
+
+  font-size: clamp(22px, 3vw, 30px);
+  text-align: center;
+}
+
+.ElectronicHeading,
+.PartHeading {
+  display: none;
+}
+
+.FakeElectronics .Part,
+.FakeDesign .Part {
+  width: 95%;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas:
+    "name model"
+    "description description"
+    "material material";
+
+  gap: 15px;
+
+  margin: 20px 0;
+  padding: 15px;
+
+  border: 3px solid var(--Black);
+  border-radius: 15px;
+  box-shadow: 5px 5px 0 var(--Black);
+
+  background-color: var(--BaseNude);
+}
+
+.FakeElectronics .Part .Name {
+  grid-area: name;
+}
+
+.FakeElectronics .Part .PartModel,
+.FakeDesign .Part .PartModel {
+  grid-area: model;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  min-height: 180px;
+  padding: 10px;
+
+  background-color: var(--PrimaryGreen);
+  border: 2px solid var(--Black);
+  border-radius: 10px;
+}
+
+.FakeDesign .Part .PartModel {
+  background-color: var(--PrimaryYellow);
+}
+
+.FakeElectronics .Part .Name h1,
+.FakeElectronics .Part .PartMaterial h1,
+.FakeElectronics .Part .WhatPartDo h1,
+.FakeDesign .Part .Name h1,
+.FakeDesign .Part .PartMaterial h1,
+.FakeDesign .Part .WhatPartDo h1 {
+  margin: 0;
+  padding: 12px;
+
+  background-color: var(--PrimaryGreen);
+  border: 2px solid var(--Black);
+  border-radius: 10px;
+  box-shadow: 4px 4px 0 var(--Black);
+
+  font-size: clamp(15px, 2vw, 20px);
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.FakeDesign .Part .Name h1,
+.FakeDesign .Part .PartMaterial h1,
+.FakeDesign .Part .WhatPartDo h1 {
+  background-color: var(--PrimaryYellow);
+}
+
+.FakeElectronics .Part .Name h1,
+.FakeDesign .Part .Name h1 {
+  font-weight: bold;
+}
+
+.FakeElectronics .Part .PartModel img,
+.FakeDesign .Part .PartModel iframe {
+  width: 100%;
+  max-width: 220px;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+}
+
+.FakeDesign .Part .PartModel iframe {
+  border: none;
+}
+
+.FakeElectronics .Part .WhatPartDo,
+.FakeDesign .Part .WhatPartDo {
+  grid-area: description;
+}
+
+.FakeElectronics .Part .PartMaterial,
+.FakeDesign .Part .PartMaterial {
+  grid-area: material;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.FakeElectronics .Part .PartMaterial a,
+.FakeDesign .Part .WhatPartDo a {
+  display: inline-block;
+
+  padding: 10px 18px;
+
+  background-color: var(--PrimaryOrange);
+  color: var(--BaseNude);
+
+  border: 2px solid var(--Black);
+  border-radius: 10px;
+
+  font-size: 15px;
+  font-weight: bold;
+  text-decoration: none;
+
+  transition: .2s;
+}
+
+.FakeElectronics .Part .PartMaterial a:hover,
+.FakeDesign .Part .WhatPartDo a:hover {
+  transform: scale(1.05);
+}
+
+/* Footer */
+
+.Footer {
+  margin: 100px -2vw -2vw;
+  padding: 0;
+}
+
+.FirstLayer,
+.SecondLayer,
+.ThirdLayer {
+  height: 12px;
+  background-color: var(--PrimaryBlue);
+}
+
+.FirstLayer { opacity: 20%; }
+.SecondLayer { opacity: 40%; }
+.ThirdLayer { opacity: 60%; }
+
+.FirstLayer h1,
+.SecondLayer h1,
+.ThirdLayer h1 {
+  display: none;
+}
+
+.InfoLayer {
+  min-height: 130px;
+
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+
+  padding: 20px 5%;
+
+  background-color: var(--PrimaryBlue);
+}
+
+.InfoLayerLeft {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+}
+
+.InfoLayerLeft h1,
+.InfoLayer .InfoLayerRight h1 {
+  margin: 5px 0;
+  font-size: 13px;
+  color: var(--BaseNude);
+}
+
+.InfoLayerRight {
+  width: 50%;
+}
+
+.InfoLayerRight h1 {
+  line-height: 1.5;
+  font-weight: 400;
+  text-align: justify;
+}
+
+.BottomFooter {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 15px;
+
+  background-color: var(--PrimaryBlue);
+  color: var(--BaseNude);
+}
+
+.BottomFooter h1 {
+  margin: 0;
+  font-size: 18px;
 }

@@ -1145,6 +1145,33 @@ body {
     margin-top: 4vw;
   }
 
+  .ThisIs .ThisIsLink a {
+    display: inline-block;
+
+    font-size: 2vw;
+    font-weight: Bold;
+
+    padding: 0.5vw 1vw;
+    border-radius: 1vw;
+
+    color: var(--Black);
+    background-color: var(--PrimaryYellow);
+    border: 0.3vw var(--Black) solid;
+    box-shadow: .5vw .5vw 0vw var(--Black);
+
+    transition: 0.2s;
+    text-decoration: none;
+  }
+
+  .ThisIs .ThisIsLink a:hover {
+    background-color: var(--PrimaryOrange);
+    color: var(--BaseNude);
+
+    box-shadow: .5vw .5vw 0vw var(--Black);
+
+    scale: 1.5;
+  }
+
   /* Electronic Parts */
 
   .FakeElectronics {
