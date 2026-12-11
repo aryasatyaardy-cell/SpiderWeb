@@ -1,28 +1,89 @@
+:root {
+  --Black: #292321;
+  --White: #FFF8EF;
+  --BaseNude: #E8D9BE;
+
+  --PrimaryOrange: #E85D35;
+  --SecondaryOrange: #F18A5B;
+
+  --PrimaryYellow: #E9B83F;
+  --SecondaryYellow: #F5D477;
+
+  --PrimaryPink: #E66F91;
+  --SecondaryPink: #F19BB0;
+
+  --PrimaryGreen: #55A879;
+  --SecondaryGreen: #91C69B;
+
+  --PrimaryBlue: #4C9FC1;
+  --SecondaryBlue: #83C2D8;
+}
+
+.DarkMode {
+  --Black: #c5b79b;
+  --White: #c5b79b;
+  --BaseNude: #292321;
+
+  --PrimaryOrange: #A94832;
+  --SecondaryOrange: #C95B3D;
+
+  --PrimaryYellow: #AA8438;
+  --SecondaryYellow: #D0A442;
+
+  --PrimaryPink: #A94F6B;
+  --SecondaryPink: #C96882;
+
+  --PrimaryGreen: #3F7155;
+  --SecondaryGreen: #548E69;
+
+  --PrimaryBlue: #3B7089;
+  --SecondaryBlue: #4D8EAA;
+}
+
+
+/* :root {
+  --Black: #201D1C;
+  --White: #F1E5E9;
+  --BaseNude: #E2DAC2;
+
+  --PrimaryOrange: #FF481F;
+  --SecondaryOrange: #FF7950;
+
+  --PrimaryYellow: #FFD000;
+  --SecondaryYellow: #FFE45C;
+
+  --PrimaryPink: #FF247F;
+  --SecondaryPink: #FF69AD;
+
+  --PrimaryGreen: #00F58A;
+  --SecondaryGreen: #63FFB5;
+
+  --PrimaryBlue: #00BFFF;
+  --SecondaryBlue: #65DCFF;
+} */
+
 ::-webkit-scrollbar {
   background-color: #1c4e3700;
 }
 
 ::-webkit-scrollbar-track {
   margin-block: 1vh;
-  background-color: #1df08e00;
-  border: solid #ec452400;
   transition: 1s;
   border-radius: 1vw;
 }
 
 ::-webkit-scrollbar-track:hover {
-  border: solid #EC4624;
+  border: solid var(--PrimaryOrange);
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: #dfdfdf00;
-  border: solid #EC4624;
+  border: solid var(--PrimaryOrange);
   border-radius: 1vw;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background-color: #EC4624;
-  border: solid #ec452400;
+  background-color: var(--PrimaryOrange);
+  border: solid var(--PrimaryOrange);
 }
 
 
@@ -37,41 +98,11 @@
 body {
   margin: 0;
   padding: 0;
-  background-color: #E2DAC2;
-  color: #201D1C;
+  background-color: var(--BaseNude);
+  color: var(--Black);
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.ColorPalette {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  padding: 20px;
-}
-
-.Swatch {
-  width: 120px;
-  height: 120px;
-  border-radius: 8px;
-
-  display: flex;
-  align-items: end;
-  justify-content: center;
-
-  padding-bottom: 10px;
-  box-sizing: border-box;
-
-  border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.Swatch span {
-  font-family: 'Space Mono', monospace;
-  font-size: 12px;
-  color: white;
-  background: rgba(0, 0, 0, 0.5);
-  padding: 4px;
-  border-radius: 3px;
-}
 
 
 @media (min-width: 901px) {
@@ -117,10 +148,10 @@ body {
 
     z-index: 100;
 
-    border: 0.3vw solid #EC4624;
+    border: 0.3vw solid var(--PrimaryOrange);
     border-radius: 3vw;
 
-    background-color: #E2DAC2;
+    background-color: var(--BaseNude);
 
     backdrop-filter: blur(5px);
 
@@ -139,7 +170,6 @@ body {
 
     margin-top: .5vw;
     margin-bottom: .5vw;
-
   }
 
   .Header .HeaderLinks {
@@ -153,47 +183,71 @@ body {
     gap: 1vw;
   }
 
-  .Header .HeaderLinks a {
-    background-color: #EC4624;
+  .Header .HeaderLinks a,
+  .Header .HeaderLinks button {
+    background-color: var(--PrimaryOrange);
     padding: 0.5vw .8vw;
     border-radius: 3vw;
 
     font-weight: bold;
 
-    color: #E2DAC2;
+    color: var(--BaseNude);
 
     text-decoration: none;
   }
 
   .Header .HeaderLinks button {
-    background-color: #EC4624;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: var(--PrimaryOrange);
     padding: 0.5vw 1vw;
     border-radius: 3vw;
 
-    color: #E2DAC2;
+    color: var(--BaseNude);
 
     border: none;
     cursor: pointer;
+
+    align-self: center;
+    height: 2.7vw;
+  }
+
+  .Header .HeaderLinks svg {
+    fill: var(--BaseNude);
+  }
+
+  .Header .HeaderLinks svg:last-child {
+    display: none;
+  }
+
+  .DarkMode .Header .HeaderLinks svg:first-child {
+    display: none;
+  }
+
+  .DarkMode .Header .HeaderLinks svg:last-child {
+    display: block;
   }
 
   .Header .HeaderLinks a:hover {
-    background-color: #E2DAC2;
-    color: #EC4624;
+    background-color: var(--BaseNude);
+    color: var(--PrimaryOrange);
   }
 
   .Header h1 {
     margin-left: 2vw;
-    background-color: #E2DAC2;
+    background-color: var(--BaseNude);
     padding: 0.5vw 1vw;
     border-radius: 3vw;
 
-    color: #EC4624;
+    color: var(--PrimaryOrange);
     font-weight: bold;
   }
 
   .Header h1:hover {
-    background-color: #EC4624;
-    color: #E2DAC2;
+    background-color: var(--PrimaryOrange);
+    color: var(--BaseNude);
   }
 
   /* Welcome */
@@ -240,11 +294,11 @@ body {
     padding: 0.5vw 1vw;
     border-radius: 2vw;
 
-    color: #201D1C;
-    background-color: #ffc567;
-    border: 0.4vw #201D1C solid;
+    color: var(--Black);
+    background-color: var(--PrimaryYellow);
+    border: 0.4vw var(--Black) solid;
 
-    box-shadow: 1vw 1vw 0vw #201D1C;
+    box-shadow: 1vw 1vw 0vw var(--Black);
 
     font-size: 1em;
 
@@ -277,8 +331,8 @@ body {
   .Welcome h2:hover,
   .Welcome h3:hover {
     transition: 0.2s;
-    background-color: #201D1C;
-    color: #ffc567;
+    background-color: var(--Black);
+    color: var(--PrimaryYellow);
     transform: rotate(0deg) scale(1.05);
   }
 
@@ -287,8 +341,8 @@ body {
   .SubWelcome {
     margin: 0;
 
-    border-top: 0.1vw solid #201D1C;
-    border-bottom: 0.1vw solid #201D1C;
+    border-top: 0.1vw solid var(--Black);
+    border-bottom: 0.1vw solid var(--Black);
 
     text-align: center;
 
@@ -337,8 +391,8 @@ body {
 
   .Intro h1,
   .Intro h2 {
-    background-color: #fc7da8;
-    border: 0.4vw solid #201D1C;
+    background-color: var(--PrimaryPink);
+    border: 0.4vw solid var(--Black);
     border-radius: 3vw;
 
     padding-left: 1.5vw;
@@ -354,10 +408,10 @@ body {
 
   .Intro h1:hover,
   .Intro h2:hover {
-    background-color: #201D1C;
-    color: #fc7da8;
-    border: 0.4vw solid #fc7da8;
-    box-shadow: 1vw 1vw 0vw #fc7da8;
+    background-color: var(--Black);
+    color: var(--PrimaryPink);
+    border: 0.4vw solid var(--PrimaryPink);
+    box-shadow: 1vw 1vw 0vw var(--PrimaryPink);
 
     transition: 0.2s ease-in-out;
 
@@ -368,7 +422,7 @@ body {
     font-size: 5vw;
     transform: rotate(-3deg);
     z-index: 1;
-    box-shadow: 1vw 1vw 0vw #201D1C;
+    box-shadow: 1vw 1vw 0vw var(--Black);
 
     margin-left: 5vw;
 
@@ -384,7 +438,7 @@ body {
     transform: rotate(.3deg);
     z-index: 2;
 
-    box-shadow: 1vw 1vw 0vw #201D1C;
+    box-shadow: 1vw 1vw 0vw var(--Black);
 
     align-self: flex-end;
   }
@@ -395,8 +449,8 @@ body {
     align-items: start;
     justify-content: center;
 
-    background-color: #f1e5e9;
-    border: 0.4vw solid #201D1C;
+    background-color: var(--White);
+    border: 0.4vw solid var(--Black);
 
     border-radius: 1vw;
 
@@ -408,14 +462,14 @@ body {
 
     padding: 2vw;
 
-    transform: rotate(-2deg) translateX(5vw);
+    transform: rotate(-2deg) translateX(10vw);
     transition: 0.2s ease-in-out;
 
     margin-bottom: 10vw;
   }
 
   .IntroImage:hover {
-    transform: rotate(4deg) translateX(-10vw);
+    transform: rotate(4deg) translateX(-5vw);
   }
 
   .IntroImage img {
@@ -467,10 +521,10 @@ body {
     height: fit-content;
     width: fit-content;
 
-    background-color: #00e97c;
-    border: 0.3vw solid #201D1C;
+    background-color: var(--PrimaryGreen);
+    border: 0.3vw solid var(--Black);
     border-radius: 1vw;
-    box-shadow: .3vw .3vw 0vw #201D1C;
+    box-shadow: .3vw .3vw 0vw var(--Black);
 
     transition: 0.2s;
   }
@@ -498,10 +552,10 @@ body {
 
     width: 50vw;
 
-    background-color: #1df08e;
-    border: 0.3vw solid #201D1C;
+    background-color: var(--PrimaryGreen);
+    border: 0.3vw solid var(--Black);
     border-radius: 1vw;
-    box-shadow: .3vw .3vw 0vw #201D1C;
+    box-shadow: .3vw .3vw 0vw var(--Black);
 
     transition: 0.2s;
   }
@@ -509,7 +563,7 @@ body {
   .WhyBuildThis .First .Answer h1:hover,
   .WhyBuildThis .Second .Answer h1:hover,
   .WhyBuildThis .Third .Answer h1:hover {
-    box-shadow: .5vw .5vw 0vw #201D1C;
+    box-shadow: .5vw .5vw 0vw var(--Black);
     font-weight: 500;
     transform: scale(1.2);
 
@@ -525,8 +579,8 @@ body {
 
     margin-right: 1vw;
 
-    border: 0.3vw solid #201D1C;
-    box-shadow: .3vw .3vw 0vw #201D1C;
+    border: 0.3vw solid var(--Black);
+    box-shadow: .3vw .3vw 0vw var(--Black);
     border-radius: 1vw;
 
     border-radius: .8 vw;
@@ -537,7 +591,7 @@ body {
   .WhyBuildThis .First img:hover,
   .WhyBuildThis .Second img:hover,
   .WhyBuildThis .Third img:hover {
-    box-shadow: .5vw .5vw 0vw #201D1C;
+    box-shadow: .5vw .5vw 0vw var(--Black);
     font-weight: 500;
 
     cursor: zoom-in;
@@ -583,10 +637,10 @@ body {
   }
 
   .WhatIsIt h1 {
-    background-color: #02bbff;
-    border: 0.3vw solid #201D1C;
+    background-color: var(--PrimaryBlue);
+    border: 0.3vw solid var(--Black);
     border-radius: 2vw;
-    box-shadow: 1vw 1vw 0vw #201D1C;
+    box-shadow: 1vw 1vw 0vw var(--Black);
 
     width: max-content;
 
@@ -648,10 +702,10 @@ body {
   .SensorVib,
   .SensorAir,
   .SensorSound {
-    background-color: #6fd4ff;
-    border: 0.4vw solid #201D1C;
+    background-color: var(--PrimaryBlue);
+    border: 0.4vw solid var(--Black);
     border-radius: 3vw;
-    box-shadow: 1vw 1vw 0vw #201D1C;
+    box-shadow: 1vw 1vw 0vw var(--Black);
 
     display: flex;
 
@@ -673,8 +727,8 @@ body {
   .SensorVib h1,
   .SensorAir h1,
   .SensorSound h1 {
-    background-color: #E2DAC2;
-    border: .3vw solid #201D1C;
+    background-color: var(--BaseNude);
+    border: .3vw solid var(--Black);
     border-radius: 1vw;
 
     padding-left: 1.5vw;
@@ -704,7 +758,25 @@ body {
 
     align-self: center;
 
-    filter: drop-shadow(2vw 2vw #201D1C);
+    filter: drop-shadow(2vw 2vw var(--Black));
+
+    z-index: 0;
+
+    transition: 0.2s ease-in-out;
+  }
+
+  .DarkMode .SensorTemp img,
+  .DarkMode .SensorVib img,
+  .DarkMode .SensorAir img,
+  .DarkMode .SensorSound img {
+    object-fit: cover;
+    aspect-ratio: 1/1;
+    overflow-y: visible;
+    border-radius: 1vw;
+
+    align-self: center;
+
+    filter: drop-shadow(-.5vw -.5vw var(--Black)) drop-shadow(.5vw .5vw var(--Black)) drop-shadow(-.5vw .5vw var(--Black)) drop-shadow(.5vw -.5vw var(--Black));
 
     z-index: 0;
 
@@ -738,15 +810,26 @@ body {
     cursor: zoom-in;
 
     z-index: 1000;
-    filter: drop-shadow(0.3vw 0.3vw #00e97c) drop-shadow(0.3vw -0.3vw #00e97c) drop-shadow(-0.3vw -0.3vw #ffc567) drop-shadow(-0.3vw 0.3vw #ffc567);
+    filter: drop-shadow(0.3vw 0.3vw var(--PrimaryGreen)) drop-shadow(0.3vw -0.3vw var(--PrimaryGreen)) drop-shadow(-0.3vw -0.3vw var(--PrimaryYellow)) drop-shadow(-0.3vw 0.3vw var(--PrimaryYellow));
+  }
+
+  .DarkMode .SensorTemp img:hover,
+  .DarkMode .SensorVib img:hover,
+  .DarkMode .SensorAir img:hover,
+  .DarkMode .SensorSound img:hover {
+    scale: 1.3;
+    cursor: zoom-in;
+
+    z-index: 1000;
+    filter: drop-shadow(0.3vw 0.3vw var(--SecondaryGreen)) drop-shadow(0.3vw -0.3vw var(--SecondaryGreen)) drop-shadow(-0.3vw -0.3vw var(--SecondaryYellow)) drop-shadow(-0.3vw 0.3vw var(--SecondaryYellow));
   }
 
   .SensorTemp h2,
   .SensorVib h2,
   .SensorAir h2,
   .SensorSound h2 {
-    background-color: #E2DAC2;
-    border: 0.3vw solid #201D1C;
+    background-color: var(--BaseNude);
+    border: 0.3vw solid var(--Black);
     border-radius: 2vw;
 
     width: 30vw;
@@ -772,22 +855,21 @@ body {
   .SensorSound h2:hover {
     z-index: 10;
     scale: 1.1;
-    filter: drop-shadow(0.5vw 0.5vw #201D1C);
+    filter: drop-shadow(0.5vw 0.5vw var(--Black));
   }
 
   .SensorTemp a,
   .SensorVib a,
   .SensorAir a,
   .SensorSound a {
-    /* background-color: #EC4624; */
-    background-color: #E2DAC2;
+    background-color: var(--BaseNude);
     padding: 0.5vw .8vw;
     border-radius: 1.5vw;
-    border: 0.3vw solid #201D1C;
+    border: 0.3vw solid var(--Black);
 
     font-weight: lighter;
 
-    color: #201D1C;
+    color: var(--Black);
 
     text-decoration: none;
 
@@ -802,10 +884,10 @@ body {
   .SensorAir a:hover,
   .SensorSound a:hover {
     scale: 1.2;
-    background-color: #EC4624;
-    color: #f1e5e9;
+    background-color: var(--PrimaryOrange);
+    color: var(--BaseNude);
     font-weight: bold;
-    box-shadow: .3vw .3vw 0vw #201D1C;
+    box-shadow: .3vw .3vw 0vw var(--Black);
   }
 
   /* Fake Ability */
@@ -823,11 +905,11 @@ body {
 
   .Can h1,
   .Cant h1 {
-    color: #201D1C;
-    background-color: #fc7da8;
-    border: 0.3vw #201D1C solid;
+    color: var(--Black);
+    background-color: var(--PrimaryPink);
+    border: 0.3vw var(--Black) solid;
     border-radius: 1vw;
-    box-shadow: .5vw .5vw 0vw #201D1C;
+    box-shadow: .5vw .5vw 0vw var(--Black);
 
     display: flex;
     justify-content: center;
@@ -844,22 +926,30 @@ body {
   .Can h1:hover,
   .Cant h1:hover {
     scale: 1.2;
-    box-shadow: .7vw .7vw 0vw #201D1C;
+    box-shadow: .7vw .7vw 0vw var(--Black);
   }
 
   .DescCanCant .List h1:hover {
     scale: 1.2;
-    background-color: #ffa2c1;
+    background-color: var(--SecondaryPink);
     border-radius: .5vw;
-    box-shadow: .2vw .2vw 0vw #201D1C;
+    box-shadow: .2vw .2vw 0vw var(--Black);
+  }
+
+  .DarkMode .DescCanCant .List h1:hover {
+    scale: 1.2;
+    background-color: var(--SecondaryPink);
+    border-radius: .5vw;
+    color: #292321;
+    box-shadow: .2vw .2vw 0vw var(--Black);
   }
 
   .List {
-    color: #201D1C;
-    background-color: #ffa2c1;
-    border: 0.3vw #201D1C solid;
+    color: var(--Black);
+    background-color: var(--SecondaryPink);
+    border: 0.3vw var(--Black) solid;
     border-radius: 1vw;
-    box-shadow: .5vw .5vw 0vw #201D1C;
+    box-shadow: .5vw .5vw 0vw var(--Black);
 
     display: flex;
     flex-direction: column;
@@ -955,11 +1045,11 @@ body {
     padding: 0.5vw 1vw;
     border-radius: 1vw;
 
-    color: #201D1C;
-    background-color: #ffc567;
-    border: 0.4vw #201D1C solid;
+    color: var(--Black);
+    background-color: var(--PrimaryYellow);
+    border: 0.4vw var(--Black) solid;
 
-    box-shadow: .5vw .5vw 0vw #201D1C;
+    box-shadow: .5vw .5vw 0vw var(--Black);
 
     transition: 0.2s;
   }
@@ -989,6 +1079,32 @@ body {
     transform: rotate(3deg);
   }
 
+  .DarkMode .ThisIs .ThisIsHeading1 h1:hover,
+  .DarkMode .ThisIs .ThisIsHeading1 h3:hover,
+  .DarkMode .ThisIs .ThisIsHeading1 h5:hover,
+  .DarkMode .ThisIs .ThisIsHeading2 h1:hover,
+  .DarkMode .ThisIs .ThisIsHeading2 h3:hover,
+  .DarkMode .ThisIs .ThisIsHeading2 h5:hover {
+    transform: rotate(5deg);
+    scale: 1.2;
+    box-shadow: 1vw 1vw 0vw var(--Black);
+    background-color: var(--SecondaryYellow);
+    color: var(--BaseNude);
+  }
+
+  .DarkMode .ThisIs .ThisIsHeading1 h2:hover,
+  .DarkMode .ThisIs .ThisIsHeading1 h4:hover,
+  .DarkMode .ThisIs .ThisIsHeading1 h6:hover,
+  .DarkMode .ThisIs .ThisIsHeading2 h2:hover,
+  .DarkMode .ThisIs .ThisIsHeading2 h4:hover,
+  .DarkMode .ThisIs .ThisIsHeading2 h6:hover {
+    transform: rotate(-5deg);
+    scale: 1.2;
+    box-shadow: 1vw 1vw 0vw var(--Black);
+    background-color: var(--SecondaryYellow);
+    color: var(--BaseNude);
+  }
+
   .ThisIs .ThisIsHeading1 h1:hover,
   .ThisIs .ThisIsHeading1 h3:hover,
   .ThisIs .ThisIsHeading1 h5:hover,
@@ -997,7 +1113,8 @@ body {
   .ThisIs .ThisIsHeading2 h5:hover {
     transform: rotate(5deg);
     scale: 1.2;
-    box-shadow: 1vw 1vw 0vw #201D1C;
+    box-shadow: 1vw 1vw 0vw var(--Black);
+    background-color: var(--SecondaryYellow);
   }
 
   .ThisIs .ThisIsHeading1 h2:hover,
@@ -1008,15 +1125,16 @@ body {
   .ThisIs .ThisIsHeading2 h6:hover {
     transform: rotate(-5deg);
     scale: 1.2;
-    box-shadow: 1vw 1vw 0vw #201D1C;
+    box-shadow: 1vw 1vw 0vw var(--Black);
+    background-color: var(--SecondaryYellow);
   }
 
-  .ThisIs .ThisIsModel iframe{
-    color: #201D1C;
-    background-color: #ffc567;
-    border: 0.4vw #201D1C solid;
+  .ThisIs .ThisIsModel iframe {
+    color: var(--Black);
+    background-color: var(--PrimaryYellow);
+    border: 0.4vw var(--Black) solid;
 
-    box-shadow: .5vw .5vw 0vw #201D1C;
+    box-shadow: .5vw .5vw 0vw var(--Black);
 
     padding: 0.5vw 1vw;
     border-radius: 1vw;
@@ -1051,11 +1169,11 @@ body {
 
   .FakeElectronics .ElectronicHeading h1,
   .FakeElectronics .ElectronicHeading .PartModel h1 {
-    color: #201D1C;
-    background-color: #00e97c;
-    border: 0.3vw #201D1C solid;
+    color: var(--Black);
+    background-color: var(--PrimaryGreen);
+    border: 0.3vw var(--Black) solid;
     border-radius: 1vw;
-    box-shadow: .5vw .5vw 0vw #201D1C;
+    box-shadow: .5vw .5vw 0vw var(--Black);
 
     display: flex;
     justify-content: center;
@@ -1075,11 +1193,11 @@ body {
   }
 
   .ElectronicTitle h1 {
-    color: #201D1C;
-    background-color: #00e97c;
-    border: 0.3vw #201D1C solid;
+    color: var(--Black);
+    background-color: var(--PrimaryGreen);
+    border: 0.3vw var(--Black) solid;
     border-radius: 1vw;
-    box-shadow: .5vw .5vw 0vw #201D1C;
+    box-shadow: .5vw .5vw 0vw var(--Black);
 
     display: flex;
     justify-content: center;
@@ -1097,11 +1215,11 @@ body {
   }
 
   .FakeElectronics .Part .PartMaterial {
-    color: #201D1C;
-    background-color: #00e97c;
-    border: 0.3vw #201D1C solid;
+    color: var(--Black);
+    background-color: var(--PrimaryGreen);
+    border: 0.3vw var(--Black) solid;
     border-radius: 1vw;
-    box-shadow: .5vw .5vw 0vw #201D1C;
+    box-shadow: .5vw .5vw 0vw var(--Black);
 
     display: flex;
     flex-direction: column;
@@ -1124,11 +1242,11 @@ body {
   }
 
   .FakeElectronics .Part .PartMaterial a {
-    color: #201D1C;
-    background-color: #30e792;
-    border: 0.3vw #201D1C solid;
+    color: var(--Black);
+    background-color: var(--PrimaryGreen);
+    border: 0.3vw var(--Black) solid;
     border-radius: 1vw;
-    box-shadow: .5vw .5vw 0vw #201D1C;
+    box-shadow: .5vw .5vw 0vw var(--Black);
 
     display: flex;
     justify-content: center;
@@ -1148,13 +1266,13 @@ body {
 
   .FakeElectronics .Part .PartMaterial a:hover {
 
-    background-color: #EC4624;
-    color: #E2DAC2;
+    background-color: var(--PrimaryOrange);
+    color: var(--BaseNude);
     scale: 1.2;
 
-    border: 0.3vw #201D1C solid;
+    border: 0.3vw var(--Black) solid;
     border-radius: 1vw;
-    box-shadow: .5vw .5vw 0vw #201D1C;
+    box-shadow: .5vw .5vw 0vw var(--Black);
 
     border-radius: 2vw;
 
@@ -1181,11 +1299,11 @@ body {
     margin-left: 1vw;
     margin-right: 1vw;
 
-    color: #201D1C;
-    background-color: #00e97c;
-    border: 0.3vw #201D1C solid;
+    color: var(--Black);
+    background-color: var(--PrimaryGreen);
+    border: 0.3vw var(--Black) solid;
     border-radius: 1vw;
-    box-shadow: .5vw .5vw 0vw #201D1C;
+    box-shadow: .5vw .5vw 0vw var(--Black);
   }
 
   .FakeElectronics .Part .PartModel img {
@@ -1200,11 +1318,11 @@ body {
   }
 
   .FakeElectronics .Part h1 {
-    color: #201D1C;
-    background-color: #00e97c;
-    border: 0.3vw #201D1C solid;
+    color: var(--Black);
+    background-color: var(--PrimaryGreen);
+    border: 0.3vw var(--Black) solid;
     border-radius: 1vw;
-    box-shadow: .5vw .5vw 0vw #201D1C;
+    box-shadow: .5vw .5vw 0vw var(--Black);
 
     display: flex;
     justify-content: center;
@@ -1277,17 +1395,17 @@ body {
   .FakeElectronics .Part .PartModel:hover,
   .FakeElectronics .Part .WhatPartDo h1:hover {
     scale: 1.2;
-    background-color: #79f3ba;
+    background-color: var(--SecondaryGreen);
   }
 
   .FakeElectronics .Part .PartMaterial h1:hover {
     scale: 1.2;
-    background-color: #79f3ba;
+    background-color: var(--SecondaryGreen);
     font-weight: bold;
   }
 
   .FakeElectronics .Part .PartModel img:hover {
-    filter: drop-shadow(-1vw 1vw #201D1C);
+    filter: drop-shadow(-1vw 1vw var(--Black));
     transform: rotate(20deg) translateX(50px) translateY(-100px);
   }
 
@@ -1319,11 +1437,11 @@ body {
 
   .FakeDesign .PartHeading h1,
   .FakeDesign .PartHeading .PartModel h1 {
-    color: #201D1C;
-    background-color: #ffc567;
-    border: 0.3vw #201D1C solid;
+    color: var(--Black);
+    background-color: var(--PrimaryYellow);
+    border: 0.3vw var(--Black) solid;
     border-radius: 1vw;
-    box-shadow: .5vw .5vw 0vw #201D1C;
+    box-shadow: .5vw .5vw 0vw var(--Black);
 
     display: flex;
     justify-content: center;
@@ -1343,11 +1461,11 @@ body {
   }
 
   .Design h1 {
-    color: #201D1C;
-    background-color: #ffc567;
-    border: 0.3vw #201D1C solid;
+    color: var(--Black);
+    background-color: var(--PrimaryYellow);
+    border: 0.3vw var(--Black) solid;
     border-radius: 1vw;
-    box-shadow: .5vw .5vw 0vw #201D1C;
+    box-shadow: .5vw .5vw 0vw var(--Black);
 
     display: flex;
     justify-content: center;
@@ -1384,11 +1502,11 @@ body {
     margin-left: 1vw;
     margin-right: 1vw;
 
-    color: #201D1C;
-    background-color: #ffc567;
-    border: 0.3vw #201D1C solid;
+    color: var(--Black);
+    background-color: var(--PrimaryYellow);
+    border: 0.3vw var(--Black) solid;
     border-radius: 1vw;
-    box-shadow: .5vw .5vw 0vw #201D1C;
+    box-shadow: .5vw .5vw 0vw var(--Black);
   }
 
   .FakeDesign .Part .PartModel iframe {
@@ -1402,11 +1520,11 @@ body {
   .FakeDesign .Part .PartModel h1,
   .FakeDesign .Part .PartMaterial h1,
   .FakeDesign .Part .WhatPartDo h1 {
-    color: #201D1C;
-    background-color: #ffc567;
-    border: 0.3vw #201D1C solid;
+    color: var(--Black);
+    background-color: var(--PrimaryYellow);
+    border: 0.3vw var(--Black) solid;
     border-radius: 1vw;
-    box-shadow: .5vw .5vw 0vw #201D1C;
+    box-shadow: .5vw .5vw 0vw var(--Black);
 
     display: flex;
     justify-content: center;
@@ -1426,17 +1544,45 @@ body {
   }
 
   .FakeDesign .Part .WhatPartDo a {
+    color: var(--Black);
+    text-decoration: none;
+    font-weight: bold;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    height: 8.5vw;
+    width: inherit;
+
+    padding: .5vw;
+
     font-size: 2vw;
     font-weight: 300;
-    transition: 0.2s;
 
-    text-decoration: none;
+    transition: 0.2s;
   }
 
   .FakeDesign .Part .WhatPartDo a:hover {
-    background-color: #EC4624;
-    color: #E2DAC2;
+    font-size: 2vw;
+    font-weight: bold;
+    transition: 0.2s;
+
+    text-decoration: none;
+
+    background-color: var(--PrimaryOrange);
+    color: var(--BaseNude);
     scale: 1.2;
+
+    border: 0.3vw var(--Black) solid;
+    border-radius: 1vw;
+    box-shadow: .5vw .5vw 0vw var(--Black);
+
+    border-radius: 2vw;
+
+    height: 8.5vw;
+    width: inherit;
   }
 
   .FakeDesign .Part .Name h1 {
@@ -1493,17 +1639,20 @@ body {
   .FakeDesign .Part .PartMaterial h1:hover,
   .FakeDesign .Part .WhatPartDo h1:hover {
     scale: 1.2;
-    background-color: #ffd187;
+    background-color: var(--SecondaryYellow);
   }
 
   .FakeDesign .Part .PartModel iframe:hover {
     scale: 1.2;
-    color: #201D1C;
-    background-color: #ffd187;
-    border: 0.3vw #201D1C solid;
+    color: var(--Black);
+    background-color: var(--SecondaryYellow);
+    border: 0.3vw var(--Black) solid;
     border-radius: 1vw;
-    box-shadow: .5vw .5vw 0vw #201D1C;
+    box-shadow: .5vw .5vw 0vw var(--Black);
   }
+
+
+
 
   /* Footer */
   .Footer {
@@ -1519,7 +1668,7 @@ body {
   .ThirdLayer {
     padding: 0;
     height: 2vh;
-    background-color: #02bbff;
+    background-color: var(--PrimaryBlue);
 
     display: flex;
     flex-direction: column;
@@ -1543,7 +1692,7 @@ body {
   .SecondLayer h1,
   .ThirdLayer h1 {
     font-size: 1px;
-    color: #02bbff;
+    color: var(--PrimaryBlue);
     opacity: 0%;
   }
 
@@ -1553,7 +1702,7 @@ body {
 
     padding-top: 2vw;
     height: 10vw;
-    background-color: #02bbff;
+    background-color: var(--PrimaryBlue);
 
     display: flex;
     flex-direction: row;
@@ -1574,7 +1723,7 @@ body {
 
   .InfoLayer .InfoLayerLeft h1 {
     font-size: 1.2vw;
-    color: #E2DAC2;
+    color: var(--BaseNude);
     font-weight: bold;
   }
 
@@ -1585,7 +1734,7 @@ body {
 
   .InfoLayerRight h1 {
     font-size: 1.2vw;
-    color: #E2DAC2;
+    color: var(--BaseNude);
     font-weight: bold;
 
     text-align: justify;
@@ -1600,7 +1749,7 @@ body {
     align-items: center;
     justify-content: center;
     height: fit-content;
-    background-color: #02bbff;
+    background-color: var(--PrimaryBlue);
   }
 
   .BottomFooter h1 {
@@ -1609,7 +1758,7 @@ body {
 
     font-weight: bolder;
 
-    color: #E2DAC2;
+    color: var(--BaseNude);
     transition: 0.2s;
   }
 
