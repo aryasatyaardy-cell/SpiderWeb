@@ -457,15 +457,13 @@ body {
 
     padding-top: 0;
     padding-bottom: 0;
-    padding-left: 1.8vw;
-    padding-right: 1.8vw;
+    padding-left: 0vw;
+    padding-right: 2.5vw;
 
     width: 30vw;
-    height: 40vw;
+    height: fit-content;
 
     overflow: scroll;
-
-    background-color: red;
   }
 
   .ProjectWheel::-webkit-scrollbar-track,
@@ -475,31 +473,108 @@ body {
     border: rebeccapurple;
   }
 
-  .ProjectWheel .Image {
+  .ProjectWheel .Card {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: space-around;
+    justify-content: center;
 
-    width: 28vw;
-    height: 36vw;
+    width: fit-content;
+    height: fit-content;
 
     margin-left: 2vw;
     margin-right: 2vw;
 
-    background-color: orange;
+    padding-left: 1vw;
+    padding-right: 1vw;
+    padding-top: .5vw;
+    padding-right: .5vw;
+
+    background-color: var(--SecondaryGreen);
+
+    border-radius: .3vw;
+
+    border: .2vw solid var(--Black);
   }
 
-  .ProjectWheel .Image img {
-    width: auto;
-    height: 20vw;
+  .ProjectWheel .Card .CardTitle,
+  .ProjectWheel .Card .Image,
+  .ProjectWheel .Card .Description {
+    margin-left: auto;
+    margin-right: .5vw;
+    margin-top: .5vw;
+    margin-bottom: .5vw;
 
-    border: .4vw solid var(--White);
-    border-radius: .5vw;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    border: .2vw solid var(--Black);
+  }
+
+  .ProjectWheel .Card .CardTitle {
+    height: 5vw;
+    width: 26vw;
+    border-radius: .3vw;
+
+    background-color: var(--PrimaryGreen);
+  }
+
+  .ProjectWheel .Card .Image {
+    height: 18vw;
+    width: 26vw;
+    border-radius: .3vw;
+  }
+
+  .ProjectWheel .Card .Description {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    height: 10vw;
+    width: 26vw;
+
+    background-color: var(--PrimaryGreen);
+
+    border-radius: .3vw;
+  }
+
+  .ProjectWheel .Card .CardTitle h1 {
+    font-size: 2vw;
+  }
+
+  .ProjectWheel .Card .Description h1 {
+    font-size: 1.3vw;
+
+    text-align: justify;
+
+    margin-left: 1vw;
+    margin-right: 1vw;
+    margin-bottom: .5vw;
+  }
+
+  .ProjectWheel .Card .Description a {
+    font-size: 1.3vw;
+    margin: 0;
+
+    color: var(--Black);
+    background-color: var(--SecondaryGreen);
+    border: .2vw solid var(--Black);
+
+    padding-left: .5vw;
+    padding-right: .5vw;
+
+    text-decoration: none;
+
+    border-radius: .3vw;
+  }
+
+  .ProjectWheel .Card img {
+    width: inherit;
+    height: inherit;
+
+    align-self: center;
 
     object-fit: cover;
-
-    aspect-ratio: 1/1;
   }
 
 
