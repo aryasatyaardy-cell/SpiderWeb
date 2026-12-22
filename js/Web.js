@@ -43,3 +43,17 @@ ThemeSwitch.addEventListener("click", () => {
     }
 })
 
+
+
+// Auto Scroll
+
+const ProjectWheel = document.getElementById("ProjectWheel");
+const ProjectWheelWidth = ProjectWheel.scrollWidth;
+
+window.addEventListener("load", () => {
+    self.setInterval(() => {
+        if(ProjectWheel.scrollLeft != ProjectWheelWidth) {
+            ProjectWheel.scrollTo(ProjectWheel.scrollLeft + 1, 0);
+        }
+    }, 15);
+});
